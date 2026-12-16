@@ -42,7 +42,7 @@ inputs:
   max-batches:
     description: Maximum remediation batches to attempt.
     required: false
-    default: "1"
+    default: "3"
   rescan-strategy:
     description: Rescan after each batch or only once at the end.
     required: false
@@ -148,7 +148,7 @@ runs:
   steps:
     - name: Delegate to Reachable GitHub toolkit
       id: delegate
-      uses: sthenos-security/reach-ci-github@v1
+      uses: sthenos-security/reach-ci-github@v1.2.0
       with:
         target_branch: ${{ inputs.target-branch }}
         remediate: ${{ inputs.remediate }}

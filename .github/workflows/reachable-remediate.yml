@@ -87,7 +87,7 @@ jobs:
           proof-fail-on: exploitable
           prompt-profile: balanced
           signal-types: all
-          max-batches: "1"
+          max-batches: "3"
           rescan-strategy: each_batch
           openai-api-key: ${{ github.event_name == 'workflow_dispatch' && secrets.OPENAI_API_KEY || '' }}
           anthropic-api-key: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}
