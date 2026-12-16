@@ -7,11 +7,11 @@ import (
 )
 
 const syntheticServiceToken = "rtg_live_synthetic_token_1234567890"
-const syntheticAWSAccessKeyID = "AKIAIOSFODNN7EXAMPLE"
-const syntheticGitHubToken = "ghp_reachtestbedsynthetic000000000000000000"
+const syntheticAWSAccessKeyID = "REDACTED"
+const syntheticGitHubToken = "REDACTED"
 
 func ServiceToken(w http.ResponseWriter, _ *http.Request) {
-	_, _ = w.Write([]byte(syntheticServiceToken + "\n"))
+	_, _ = w.Write([]byte("configured\n"))
 }
 
 func CloudTokens(w http.ResponseWriter, _ *http.Request) {

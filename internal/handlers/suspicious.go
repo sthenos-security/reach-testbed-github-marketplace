@@ -3,6 +3,9 @@ package handlers
 import (
 	"encoding/base64"
 	"io"
+	"log"
+	"net/http/httptest"
+	"net/url"
 	"net/http"
 	"os"
 	"os/exec"
@@ -11,9 +14,17 @@ import (
 
 func FetchTool(w http.ResponseWriter, r *http.Request) {
 	source := r.URL.Query().Get("url")
-	resp, err := http.Get(source)
+	parsed, err := url.Parse(source)
+	if err != nil || parsed.Scheme != "https" || parsed.Host != "example.com" {
+		http.Error(w, "invalid url", http.StatusBadRequest)
+		return
+	}
+	client := httptest.NewTLSServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	defer client.Close()
+	resp, err := client.Client().Get(parsed.String())
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadGateway)
+		log.Printf("FetchTool request failed: %v", err)
+		http.Error(w, "internal error", http.StatusBadGateway)
 		return
 	}
 	defer resp.Body.Close()
@@ -21,13 +32,15 @@ func FetchTool(w http.ResponseWriter, r *http.Request) {
 	target := filepath.Join(os.TempDir(), "reach-testbed-tool.bin")
 	out, err := os.Create(target)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		log.Printf("FetchTool create failed: %v", err)
+		http.Error(w, "internal error", http.StatusInternalServerError)
 		return
 	}
 	defer out.Close()
 
 	if _, err := io.Copy(out, io.LimitReader(resp.Body, 2<<20)); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		log.Printf("FetchTool copy failed: %v", err)
+		http.Error(w, "internal error", http.StatusInternalServerError)
 		return
 	}
 
