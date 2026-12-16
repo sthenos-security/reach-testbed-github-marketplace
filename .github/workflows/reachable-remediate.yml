@@ -60,6 +60,11 @@ jobs:
     name: Marketplace action remediation
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    # deploy-pages publishes into this environment (the github-pages branch
+    # policy allows main only).
+    environment:
+      name: github-pages
+      url: ${{ steps.reachable.outputs.page-url }}
     steps:
       - name: Checkout target branch
         uses: actions/checkout@v5
@@ -70,6 +75,7 @@ jobs:
         run: python3 ci/validate-marketplace-metadata.py
 
       - name: Run local Marketplace action
+        id: reachable
         uses: ./
         with:
           target-branch: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}
@@ -80,7 +86,9 @@ jobs:
           create-pr: ${{ github.event_name == 'workflow_dispatch' && inputs.create_pr || 'false' }}
           publish-report: "true"
           upload-artifacts: "true"
-          publish-pages: "false"
+          # Only a real dispatched run replaces the public proof page; the push
+          # trigger is a nop wiring smoke and must not overwrite it.
+          publish-pages: ${{ github.event_name == 'workflow_dispatch' && inputs.scan_mode == 'real' && 'true' || 'false' }}
           require-ai: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           fresh-scan: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           fail-on: exploitable
