@@ -148,7 +148,7 @@ runs:
   steps:
     - name: Delegate to Reachable GitHub toolkit
       id: delegate
-      uses: sthenos-security/reach-ci-github@v1.2.2
+      uses: sthenos-security/reach-ci-github@v1.2.3
       with:
         target_branch: ${{ inputs.target-branch }}
         remediate: ${{ inputs.remediate }}
