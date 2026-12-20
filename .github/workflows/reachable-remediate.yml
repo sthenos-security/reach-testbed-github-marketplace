@@ -96,7 +96,7 @@ jobs:
           prompt-profile: balanced
           signal-types: all
           max-batches: "3"
-          rescan-strategy: each_batch
+          rescan-strategy: final_only
           openai-api-key: ${{ github.event_name == 'workflow_dispatch' && secrets.OPENAI_API_KEY || '' }}
           anthropic-api-key: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}
           reachable-api-key: ${{ github.event_name == 'workflow_dispatch' && secrets.REACHABLE_API_KEY || '' }}

@@ -44,9 +44,9 @@ inputs:
     required: false
     default: "3"
   rescan-strategy:
-    description: Rescan after each batch or only once at the end.
+    description: "final_only (default): one handoff, one final proof scan. each_batch: rescan after every batch, for debugging."
     required: false
-    default: each_batch
+    default: final_only
   fail-on:
     description: Customer-facing verdict threshold.
     required: false
